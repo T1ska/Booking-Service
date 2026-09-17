@@ -1,3 +1,4 @@
+#psql -U postgres -d booking_service
 # python -m uvicorn main:app --reload
 from fastapi import FastAPI
 from app.routers.users import router as router_users

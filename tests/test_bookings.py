@@ -1,5 +1,5 @@
 def test_get_booking_by_id_success(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     booking_data = booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
 
@@ -13,7 +13,7 @@ def test_get_booking_by_id_success(client, user, resource, booking):
     assert data_get.get('end_time') == booking_data['end_time']
 
 def test_get_bookings_success(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     booking_data_1 = booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
     booking_data_2 = booking(user_data["id"], resource_data["id"], "2026-09-20T11:00:00", "2026-09-20T12:00:00")
@@ -26,8 +26,8 @@ def test_get_bookings_success(client, user, resource, booking):
     assert any (booking.get("id") == booking_data_2['id'] for booking in data_get)
 
 def test_get_bookings_filter_by_user(client, user, resource, booking):
-    user_1 = user("User_1")
-    user_2 = user("User_2")
+    user_1 = user("Test User1", "test1@test.com", "12345")
+    user_2 = user("Test User2", "test2@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     booking_data_1 = booking(user_1["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
     booking(user_2["id"], resource_data["id"], "2026-09-20T11:00:00", "2026-09-20T12:00:00")
@@ -39,7 +39,7 @@ def test_get_bookings_filter_by_user(client, user, resource, booking):
     assert any(booking.get("id") == booking_data_1["id"] for booking in data_get)
 
 def test_get_bookings_filter_by_resource(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_1 = resource("Meeting Room", "room", "Room for meetings", True)
     resource_2 = resource("class Room", "room", "Room for meetings", True)
     booking_data_1 = booking(user_data["id"], resource_1["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
@@ -52,7 +52,7 @@ def test_get_bookings_filter_by_resource(client, user, resource, booking):
     assert any(booking.get("resource_id") == resource_1["id"] for booking in data_get)
 
 def test_get_bookings_filter_by_start_from(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
     booking(user_data["id"], resource_data["id"], "2026-09-20T12:00:00", "2026-09-20T13:00:00")
@@ -65,7 +65,7 @@ def test_get_bookings_filter_by_start_from(client, user, resource, booking):
     assert all(booking.get("start_time") >= "2026-09-20T12:00:00" for booking in data_get) 
 
 def test_get_bookings_filter_by_start_to(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True) 
     booking_data_1 = booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
     booking_data_2 = booking(user_data["id"], resource_data["id"], "2026-09-20T11:00:00", "2026-09-20T12:00:00")
@@ -78,7 +78,7 @@ def test_get_bookings_filter_by_start_to(client, user, resource, booking):
     assert all(booking.get("start_time") <= "2026-09-20T12:00:00" for booking in data_get)
 
 def test_get_bookings_filter_by_start_range(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True) 
     booking_data_1 = booking(user_data["id"], resource_data["id"], "2026-09-20T09:00:00", "2026-09-20T10:00:00")
     booking_data_2 = booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
@@ -98,7 +98,7 @@ def test_get_bookings_invalid_start_range(client):
     assert data_get["detail"] == "start_from must be earlier than start_to"
 
 def test_get_bookings_pagination(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     booking_data_1 = booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
     booking_data_2 = booking(user_data["id"], resource_data["id"], "2026-09-20T12:00:00", "2026-09-20T13:00:00")
@@ -118,7 +118,7 @@ def test_get_booking_not_found(client):
     assert data_get["detail"] == "Booking not found"
 
 def test_post_bookings_success(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     booking_data = booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
 
@@ -142,7 +142,7 @@ def test_post_booking_user_not_found(client, resource):
     assert data_booking["detail"] == "User not found"
 
 def test_post_booking_resource_not_found(client, user):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     response_post_booking = client.post("/bookings", json = {
         "user_id": user_data['id'], 
         "resource_id": 99999, 
@@ -155,7 +155,7 @@ def test_post_booking_resource_not_found(client, user):
     assert data_booking["detail"] == "Resource not found"
 
 def test_post_booking_resource_not_active(client, user, resource):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", False)
     response_post_booking = client.post("/bookings", json = {
         "user_id": user_data['id'], 
@@ -169,7 +169,7 @@ def test_post_booking_resource_not_active(client, user, resource):
     assert data_booking["detail"] == "Resource unavailable"
 
 def test_post_booking_invalid_time(client, user, resource):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     response_post_booking = client.post("/bookings", json = {
         "user_id": user_data['id'], 
@@ -183,7 +183,7 @@ def test_post_booking_invalid_time(client, user, resource):
     assert data_booking["detail"] == "Start_time must be before end_time"
 
 def test_post_booking_intersection(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     booking_data_1 = booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
 
@@ -199,7 +199,7 @@ def test_post_booking_intersection(client, user, resource, booking):
     assert data_booking_second["detail"] == "There is already a reservation at this time"
 
 def test_post_booking_adjacent_time(user, booking, resource):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     booking_data_1 = booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
     booking_data_2 = booking(user_data["id"], resource_data["id"], "2026-09-20T11:00:00", "2026-09-20T12:00:00")
@@ -207,7 +207,7 @@ def test_post_booking_adjacent_time(user, booking, resource):
     assert booking_data_2["start_time"] == booking_data_1["end_time"]
 
 def test_put_booking_success(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     booking_data = booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
 
@@ -238,7 +238,7 @@ def test_put_booking_not_found(client):
     assert data["detail"] == "Booking not found"
 
 def test_patch_booking_success(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     booking_data = booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
 
@@ -265,7 +265,7 @@ def test_patch_booking_not_found(client):
         assert data["detail"] == "Booking not found"
 
 def test_patch_booking_conflict(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     booking_data_1 = booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
     booking_data_2 = booking(user_data["id"], resource_data["id"], "2026-09-20T12:00:00", "2026-09-20T13:00:00")
@@ -280,7 +280,7 @@ def test_patch_booking_conflict(client, user, resource, booking):
     assert data_patch["detail"] == "There is already a reservation at this time"
 
 def test_patch_booking_without_self_conflict(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     booking_data = booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
 
@@ -294,7 +294,7 @@ def test_patch_booking_without_self_conflict(client, user, resource, booking):
     assert data_patch.get('id') == booking_data['id']
     
 def test_delete_booking_success(client, user, resource, booking):
-    user_data = user("User_1")
+    user_data = user("Test User", "test@test.com", "12345")
     resource_data = resource("Meeting Room", "room", "Room for meetings", True)
     booking_data = booking(user_data["id"], resource_data["id"], "2026-09-20T10:00:00", "2026-09-20T11:00:00")
 

@@ -42,8 +42,12 @@ def client(get_test_db):
 
 @pytest.fixture()
 def user(client):
-    def user_create(name):
-        response_post_user = client.post("/users", json = {"name": name})
+    def user_create(name, email, password):
+        response_post_user = client.post("/users", json = {
+            "name": name,
+            "email": email,
+            "password": password
+            })
         assert response_post_user.status_code == 200
         return response_post_user.json()
     return user_create
