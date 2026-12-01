@@ -49,7 +49,8 @@ def user(client):
             "password": password
             })
         assert response_post_user.status_code == 200
-        return response_post_user.json()
+        data = response_post_user.json()
+        return data
     return user_create
 
 @pytest.fixture()
@@ -66,18 +67,32 @@ def resource(client):
     return resource_create
 
 @pytest.fixture()
-def booking(client):
-    def booking_create(user_id, resource_id, start_time, end_time):
-        response_post_booking = client.post("/bookings", json = {
-                "user_id": user_id,
+def booking(client, auth_headers):
+    def booking_create(user_data, password, resource_id, start_time, end_time):
+        headers = auth_headers(user_data, password)
+        response_post_booking = client.post("/bookings", headers = headers, json = {
                 "resource_id": resource_id,
-                "start_time": start_time,
+                "start_time": start_time, 
                 "end_time": end_time
             })
         assert response_post_booking.status_code == 200  
         return response_post_booking.json()
     return booking_create
 
+@pytest.fixture()
+def auth_headers(client):
+    def auth_headers_create(user_data, password):
+        response_post_auth = client.post("/auth/login", json={
+        "email": user_data["email"],
+        "password": password
+        })
+        assert response_post_auth.status_code == 200  
+        response_post_auth_data = response_post_auth.json()
+        headers = {
+        "Authorization": f"Bearer {response_post_auth_data}"
+        }
+        return headers
+    return auth_headers_create
 
 
 
